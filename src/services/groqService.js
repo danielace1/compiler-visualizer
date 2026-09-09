@@ -359,7 +359,7 @@ function generateIntermediateCode(code) {
 
         const result = target || genTemp();
         instructions.push(
-          `${result} = call ${funcName}(${argTemps.join(", ")})`
+          `${result} = call ${funcName}(${argTemps.join(", ")})`,
         );
         return result;
       }
@@ -485,7 +485,7 @@ function extractIdentifiers(code) {
     // Filter out keywords and function names
     if (
       !["if", "else", "while", "for", "return", "true", "false"].includes(
-        match[0]
+        match[0],
       )
     ) {
       identifiers.add(match[0]);
@@ -623,7 +623,7 @@ Return only valid JSON.
         Authorization: `Bearer ${GROQ_API_KEY}`,
       },
       body: JSON.stringify({
-        model: "llama-3.1-8b-instant",
+        model: "openai/gpt-oss-20b",
         messages: [{ role: "user", content: prompt }],
         temperature: 0.1,
         max_tokens: 3000,
@@ -654,7 +654,7 @@ Return only valid JSON.
             line.startsWith("LOAD") ||
             line.startsWith("STORE") ||
             line.startsWith("ADD") ||
-            line.startsWith("MUL")
+            line.startsWith("MUL"),
         );
 
         if (hasAssemblyStyle) {
